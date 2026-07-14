@@ -93,7 +93,7 @@ on Windows run everything below inside WSL, not natively.
 
 ## Extension points deliberately left in, not implemented
 
-SEQ enables retransmission/deduplication for a future long-running computer A. TYPE enables new
+SEQ part of Frmae enables retransmission/deduplication for a future long-running computer A. TYPE enables new
 message kinds beyond DATA/ACK/NAK. 
 Not implemented: retransmission logic, a sliding window, a length field for variable-size
 payloads.
