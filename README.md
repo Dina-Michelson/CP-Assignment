@@ -1,4 +1,4 @@
-# UART-style serial protocol — write-up
+
 
 ## What I did
 
