@@ -37,7 +37,7 @@ big-endian reads naturally in a hex dump.
   whatever SEQ byte it read from the corrupted frame's header: a best-effort value, not
   a guarantee, since the corruption could in principle have hit the SEQ byte itself
   rather than the payload — but it's accurate in the common case of a single-bit/single-byte
-  fault landing outside the header (e.g. this project's `--corrupt` demo, which
+  fault landing outside the header (when `--corrupt` flag is inserted, which
   deliberately only flips bits past the header for exactly this reason).
 
 CRC-8 (poly `0x07`, init `0x00`) was chosen over a plain checksum because it reliably
