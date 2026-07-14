@@ -18,7 +18,7 @@ framing format carry both A's message and B's reply, and also tells B how many p
 bytes to expect (6 for DATA, 0 for ACK/NAK) — there's no separate length field, since
 this protocol only ever carries those two fixed sizes. SEQ is echoed back by B so a reply can be matched to its request (not
 exercised further here — A is one-shot per run — but it's the field that would let a
-future retransmit/dedup scheme work).
+future retransmit).
 
 **Endianness** — the two integers are packed as 3 raw bytes each, big-endian
 (`int.to_bytes(3, "big")`), most-significant byte first. This is just the common
@@ -93,11 +93,7 @@ on Windows run everything below inside WSL, not natively.
 
 ## Extension points deliberately left in, not implemented
 
-SEQ enables retransmission/deduplication for a future long-running A; TYPE enables new
-message kinds beyond DATA/ACK/NAK, though adding one also means registering its fixed
-payload size in `PAYLOAD_SIZE` since there's no on-the-wire length field. Not
-implemented: retransmission logic, a sliding window, a length field for variable-size
-payloads, or byte-stuffing/COBS (an alternative way to guarantee the SYNC byte can't
-appear inside payload data — unnecessary here since the payload size is always known
-from TYPE, so a stray `0xAA` inside the payload can't be mistaken for a new frame
-start).
+SEQ enables retransmission/deduplication for a future long-running computer A. TYPE enables new
+message kinds beyond DATA/ACK/NAK. 
+Not implemented: retransmission logic, a sliding window, a length field for variable-size
+payloads.
